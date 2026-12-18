@@ -30,7 +30,7 @@ from sklearn.metrics import (
     confusion_matrix
 )
 from catboost import CatBoostClassifier
-random_seed = 12345
+
 splits_num = 5
 
 DATA_PATH = '../data_/prodata.csv'
@@ -43,8 +43,7 @@ groups = train_pd['id']
 
 max_features = X.shape[1]
 base_model = CatBoostClassifier(
-    random_state=random_seed,
-    verbose=0
+
 )
 skf = StratifiedGroupKFold(
     n_splits=splits_num,
